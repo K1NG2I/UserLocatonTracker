@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Flutter
+mobile/.dart_tool/
+mobile/.packages
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.pub-cache/
+mobile/build/
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/macos/Pods/
+mobile/macos/Flutter/ephemeral/
+mobile/**/GeneratedPluginRegistrant.*
+
+# .NET
+**/bin/
+**/obj/
+
+# Local database & runtime files
+backend-dotnet/UserLocationTracker.Api/App_Data/*.db
+backend-dotnet/UserLocationTracker.Api/*.log
+backend-dotnet/UserLocationTracker.Api/flutter_*.log
