@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:io';
+import 'package:flutter/foundation.dart';
 
 import 'package:http/http.dart' as http;
 
@@ -11,7 +11,19 @@ class ApiClient {
   final String baseUrl;
 
   static ApiClient create() {
-    final host = Platform.isAndroid ? '10.0.2.2' : 'localhost';
+    const configuredBaseUrl = String.fromEnvironment('API_BASE_URL');
+    if (configuredBaseUrl.isNotEmpty) {
+      return ApiClient(configuredBaseUrl);
+    }
+
+    if (kIsWeb) {
+      final scheme = Uri.base.scheme == 'https' ? 'https' : 'http';
+      return ApiClient('$scheme://${Uri.base.host}:5000');
+    }
+
+    final host = defaultTargetPlatform == TargetPlatform.android
+        ? '10.0.2.2'
+        : 'localhost';
     return ApiClient('http://$host:5000');
   }
 

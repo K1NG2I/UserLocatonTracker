@@ -24,7 +24,7 @@ Cross-platform user tracking app with:
 - Xcode (for iOS/macOS builds)
 - CocoaPods (for iOS/macOS Flutter plugins)
 
-## Run Backend API
+## Run Backend API (localhost)
 ```bash
 cd /Users/Yash/Dev/UserLocationTracker/backend-dotnet/UserLocationTracker.Api
 dotnet run
@@ -33,6 +33,17 @@ dotnet run
 API starts on: `http://localhost:5000`
 Swagger UI (Development): `http://localhost:5000/swagger`
 
+## Run Backend API (same network / phone access)
+```bash
+cd /Users/Yash/Dev/UserLocationTracker/backend-dotnet/UserLocationTracker.Api
+ASPNETCORE_URLS=http://0.0.0.0:5000 dotnet run
+```
+
+Find your Mac IP:
+```bash
+ipconfig getifaddr en0
+```
+
 ## Run Flutter App (macOS)
 ```bash
 cd /Users/Yash/Dev/UserLocationTracker/mobile
@@ -40,11 +51,32 @@ flutter pub get
 flutter run -d macos
 ```
 
-## Run Flutter App (iPhone)
+## Run Flutter App (iPhone on same network)
 ```bash
 cd /Users/Yash/Dev/UserLocationTracker/mobile
 flutter pub get
-flutter run -d <device_udid>
+flutter run -d <device_udid> --dart-define=API_BASE_URL=http://<MAC_IP>:5000
+```
+
+## Run Flutter Web
+```bash
+cd /Users/Yash/Dev/UserLocationTracker/mobile
+flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:5000
+```
+
+For web on another device in the same network, use your Mac IP:
+```bash
+flutter run -d chrome --web-hostname=0.0.0.0 --web-port=8080 --dart-define=API_BASE_URL=http://<MAC_IP>:5000
+```
+
+## Different Network Access (outside home/office)
+Use a secure tunnel (example: ngrok):
+```bash
+ngrok http 5000
+```
+Then run app/web with:
+```bash
+--dart-define=API_BASE_URL=https://<your-tunnel-domain>
 ```
 
 ## Default Seed User
