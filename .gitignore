@@ -22,3 +22,9 @@ mobile/**/GeneratedPluginRegistrant.*
 backend-dotnet/UserLocationTracker.Api/App_Data/*.db
 backend-dotnet/UserLocationTracker.Api/*.log
 backend-dotnet/UserLocationTracker.Api/flutter_*.log
+
+# Local SDK caches
+backend-dotnet/.dotnet/
+
+# Legacy backend local DB
+backend/db/*.db
