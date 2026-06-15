@@ -1,94 +1,35 @@
 # UserLocationTracker
 
-Cross-platform user tracking app with:
-- Flutter client (`mobile`)
-- ASP.NET Core Web API (`backend-dotnet/UserLocationTracker.Api`)
-- SQLite database
+A cross-platform user tracking app I built for tracking locations with rank-based visibility, activity logging, and map-based display. The Flutter frontend supports sign-in, self-registration, and quick unlock with biometrics or PIN, while the ASP.NET Core backend handles user management, location updates, and audit logging. Features rank-based visibility rules from rank1 to rank5, periodic location tracking with power ON/OFF state, and an OpenStreetMap integration for viewing latest locations. Includes activity logs and login history for complete audit trails. Built for personal use with Flutter, ASP.NET Core, SQLite, and OpenStreetMap.
 
 ## Features
-- Login + self registration
-- Rank hierarchy (`rank1` to `rank5`) for visibility control
-- User management (admin)
-- Map view (OpenStreetMap) with latest visible locations
-- Tracker power button: ON/OFF logs + periodic location push
-- User activity logs (power ON/OFF + location events) with rank-based access
 
-## Project Structure
-- `mobile/` Flutter app
-- `backend-dotnet/UserLocationTracker.Api/` ASP.NET Core API
-- `backend/` older prototype backend (not the active .NET API)
+- **Rank-Based Visibility** — Users see locations based on rank hierarchy (rank1 to rank5)
+- **Location Tracking** — Periodic location updates with power ON/OFF state management
+- **Map Integration** — OpenStreetMap-based map showing latest visible user locations
+- **Authentication** — Sign-in, self-registration, and quick unlock with biometrics or PIN
+- **Activity Logging** — User activity logs and login history for audit and tracking
+- **Cross-Platform** — Flutter app for macOS, iOS, Android, web, Windows, and Linux
 
-## Prerequisites
-- Flutter SDK
-- .NET 8 SDK
-- Xcode (for iOS/macOS builds)
-- CocoaPods (for iOS/macOS Flutter plugins)
+## Screenshots
+<table>
+  <tr>
+    <td align="center"><img src="Screenshots/screenshot1.png" alt="screenshot1" width="220" /></td>
+    <td align="center"><img src="Screenshots/screenshot2.png" alt="screenshot2" width="220" /></td>
+    <td align="center"><img src="Screenshots/screenshot3.png" alt="screenshot3" width="220" /></td>
+    <td align="center"><img src="Screenshots/screenshot4.png" alt="screenshot4" width="220" /></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="Screenshots/screenshot5.png" alt="screenshot5" width="220" /></td>
+    <td align="center"></td>
+    <td align="center"></td>
+    <td align="center"></td>
+  </tr>
+</table>
 
-## Run Backend API (localhost)
-```bash
-cd /Users/Yash/Dev/UserLocationTracker/backend-dotnet/UserLocationTracker.Api
-dotnet run
-```
+## Tech Stack
 
-API starts on: `http://localhost:5000`
-Swagger UI (Development): `http://localhost:5000/swagger`
-
-## Run Backend API (same network / phone access)
-```bash
-cd /Users/Yash/Dev/UserLocationTracker/backend-dotnet/UserLocationTracker.Api
-ASPNETCORE_URLS=http://0.0.0.0:5000 dotnet run
-```
-
-Find your Mac IP:
-```bash
-ipconfig getifaddr en0
-```
-
-## Run Flutter App (macOS)
-```bash
-cd /Users/Yash/Dev/UserLocationTracker/mobile
-flutter pub get
-flutter run -d macos
-```
-
-## Run Flutter App (iPhone on same network)
-```bash
-cd /Users/Yash/Dev/UserLocationTracker/mobile
-flutter pub get
-flutter run -d <device_udid> --dart-define=API_BASE_URL=http://<MAC_IP>:5000
-```
-
-## Run Flutter Web
-```bash
-cd /Users/Yash/Dev/UserLocationTracker/mobile
-flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:5000
-```
-
-For web on another device in the same network, use your Mac IP:
-```bash
-flutter run -d chrome --web-hostname=0.0.0.0 --web-port=8080 --dart-define=API_BASE_URL=http://<MAC_IP>:5000
-```
-
-## Different Network Access (outside home/office)
-Use a secure tunnel (example: ngrok):
-```bash
-ngrok http 5000
-```
-Then run app/web with:
-```bash
---dart-define=API_BASE_URL=https://<your-tunnel-domain>
-```
-
-## Default Seed User
-On backend startup, admin user is seeded.
-
-- Username: `admin`
-- Password: `admin`
-
-## Notes
-- Current SQLite connection string in `backend-dotnet/UserLocationTracker.Api/appsettings.json` points to a local absolute path:
-  - `/Users/Yash/Dev/UserLocationTracker/backend/db/app.db`
-- If you move this project to another machine/path, update that value.
-
-## GitHub
-Repo: `git@github.com:K1NG2I/UserLocatonTracker.git`
+- **Frontend** — Flutter / Dart (macOS, iOS, Android, web, Windows, Linux)
+- **Backend** — ASP.NET Core 8 API, C#
+- **Database** — SQLite
+- **Map** — OpenStreetMap (flutter_map)
