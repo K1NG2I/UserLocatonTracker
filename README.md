@@ -21,9 +21,9 @@ A cross-platform user tracking app I built for tracking locations with rank-base
   </tr>
   <tr>
     <td align="center"><img src="Screenshots/screenshot5.png" alt="screenshot5" width="220" /></td>
-    <td align="center"></td>
-    <td align="center"></td>
-    <td align="center"></td>
+    <td align="center"><img src="Screenshots/screenshot6.png" alt="screenshot6" width="220" /></td>
+    <td align="center"><img src="Screenshots/screenshot7.png" alt="screenshot7" width="220" /></td>
+    <td align="center"><img src="Screenshots/screenshot8.png" alt="screenshot8" width="220" /></td>
   </tr>
 </table>
 
